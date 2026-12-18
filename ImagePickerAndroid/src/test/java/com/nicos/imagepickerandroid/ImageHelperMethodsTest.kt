@@ -84,12 +84,15 @@ class ImageHelperMethodsTest {
     }
 
     @Test
+    @Config(sdk = [27]) // ImageDecoder (API 28+) isn't supported by Robolectric on Windows: test the BitmapFactory path
     fun convertUriToBitmap_withScaleModel_decodesAtTargetSize() {
         val result = helper.convertUriToBitmap(
             context.contentResolver, jpegFile(4000, 3000), ScaleBitmapModel(500, 500, keepAspectRatio = true)
         )
         assertNotNull(result)
-        assertTrue(result!!.width <= 4000 / 2) // decoded smaller, not at full size
+        // inSampleSize = 4 → decoded at 1000 × 750 instead of 4000 × 3000 (#19)
+        assertEquals(1000, result!!.width)
+        assertEquals(750, result.height)
     }
 
     // ---------- #18: no crash on bad images ----------
