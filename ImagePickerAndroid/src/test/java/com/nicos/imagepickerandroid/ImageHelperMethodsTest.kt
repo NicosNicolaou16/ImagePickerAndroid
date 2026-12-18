@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Base64
-import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import com.nicos.imagepickerandroid.utils.extensions.isCameraPermissionDeclared
 import com.nicos.imagepickerandroid.utils.image_helper_methods.ImageHelperMethods
@@ -21,9 +20,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real pixels, so compress/decode really work
@@ -36,11 +37,16 @@ class ImageHelperMethodsTest {
     private fun bitmap(width: Int, height: Int) =
         Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
 
-    /** Writes a real JPEG file and returns its file Uri. */
-    private fun jpegFile(width: Int, height: Int): Uri {
-        val file = File(context.cacheDir, "test_${width}x$height.jpg")
-        file.outputStream().use { bitmap(width, height).compress(Bitmap.CompressFormat.JPEG, 90, it) }
-        return file.toUri()
+    /** Creates a JPEG in memory and makes it readable through a content:// Uri, like the Photo Picker returns. */
+    private fun jpegUri(width: Int, height: Int): Uri {
+        val bytes = ByteArrayOutputStream().also {
+            bitmap(width, height).compress(Bitmap.CompressFormat.JPEG, 90, it)
+        }.toByteArray()
+        val uri = Uri.parse("content://com.nicos.imagepickerandroid.test/images/${width}x$height")
+        // A supplier, not a single stream: the library opens the Uri more than once
+        // (size first, then pixels, then EXIF)
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) { ByteArrayInputStream(bytes) }
+        return uri
     }
 
     // ---------- #1 / #16: scaling ----------
@@ -87,7 +93,7 @@ class ImageHelperMethodsTest {
     @Config(sdk = [27]) // ImageDecoder (API 28+) isn't supported by Robolectric on Windows: test the BitmapFactory path
     fun convertUriToBitmap_withScaleModel_decodesAtTargetSize() {
         val result = helper.convertUriToBitmap(
-            context.contentResolver, jpegFile(4000, 3000), ScaleBitmapModel(500, 500, keepAspectRatio = true)
+            context.contentResolver, jpegUri(4000, 3000), ScaleBitmapModel(500, 500, keepAspectRatio = true)
         )
         assertNotNull(result)
         // inSampleSize = 4 → decoded at 1000 × 750 instead of 4000 × 3000 (#19)
@@ -111,10 +117,11 @@ class ImageHelperMethodsTest {
     // ---------- #10: Uris and bitmaps stay paired ----------
 
     @Test
+    @Config(sdk = [27]) // ImageDecoder (API 28+) isn't supported by Robolectric on Windows: test the BitmapFactory path
     fun decodeUrisToBitmaps_skipsBadUri_keepsListsPaired() {
-        val good1 = jpegFile(100, 100)
+        val good1 = jpegUri(100, 100)
         val bad = Uri.parse("content://media/external/images/media/999999")
-        val good2 = jpegFile(200, 100)
+        val good2 = jpegUri(200, 100)
 
         val decoded = helper.decodeUrisToBitmaps(context.contentResolver, listOf(good1, bad, good2))
 
