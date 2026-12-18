@@ -46,6 +46,16 @@ android {
             freeCompilerArgs = listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
         }
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true // so Robolectric reads the library's manifest (CAMERA, FileProvider)
+        unitTests.all {
+            it.testLogging {
+                events("failed")
+                exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+                showStandardStreams = false
+            }
+        }
+    }
     publishing {
         singleVariant("release") {
             withSourcesJar()
@@ -83,6 +93,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.coroutine.test)
 }
 
 publishing {
@@ -90,7 +103,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.NicosNicolaou16"
             artifactId = "ImagePickerAndroid"
-            version = "2.6.4"
+            version = "2.6.5"
             afterEvaluate {
                 from(components["release"])
             }

@@ -1,6 +1,6 @@
 # Image Picker Android
 
-[![](https://jitpack.io/v/NicosNicolaou16/ImagePickerAndroid.svg)](https://jitpack.io/#NicosNicolaou16/ImagePickerAndroid)
+[![](https://jitpack.io/v/NicosNicolaou16/ImagePickerAndroid.svg)](https://jitpack.io/#NicosNicolaou16/ImagePickerAndroid) [![](https://img.shields.io/github/actions/workflow/status/NicosNicolaou16/ImagePickerAndroid/unit-tests.yml?branch=main&label=unit%20tests&style=flat)](https://github.com/NicosNicolaou16/ImagePickerAndroid/actions/workflows/unit-tests.yml)
 
 [![Linktree](https://img.shields.io/badge/linktree-1de9b6?style=for-the-badge&logo=linktree&logoColor=white)](https://linktr.ee/nicos_nicolaou)
 [![Static Badge](https://img.shields.io/badge/Site-blue?style=for-the-badge&label=Web)](https://nicosnicolaou16.github.io/)
@@ -64,9 +64,9 @@ features:
 *   **JDK Version**: `17`
 *   **Target SDK**: `37`
 *   **Minimum SDK**: `24`
-*   **Kotlin Version**: `2.4.21`
-*   **AGP Version**: `9.5.2`
-*   **Gradle Version**: `9.9.1`
+*   **Kotlin Version**: `2.5.0`
+*   **AGP Version**: `9.5.3`
+*   **Gradle Version**: `9.9.4`
 *   **Build Tool Version**: `37.0.0`
 
 ---
@@ -92,7 +92,7 @@ THE BETA RELEASES MAY CONTAIN MAJOR OR MINOR CHANGES. <br />
 ### Groovy
 
 ```Groovy
-implementation 'com.github.NicosNicolaou16:ImagePickerAndroid:2.6.4'
+implementation 'com.github.NicosNicolaou16:ImagePickerAndroid:2.6.5'
 ```
 
 ```Groovy
@@ -106,7 +106,7 @@ allprojects {
 ### Kotlin DSL
 
 ```Kotlin
-implementation("com.github.NicosNicolaou16:ImagePickerAndroid:2.6.4")
+implementation("com.github.NicosNicolaou16:ImagePickerAndroid:2.6.5")
 ```
 
 ```Kotlin
@@ -124,7 +124,7 @@ dependencyResolutionManagement {
 ```toml
 [versions]
 # other versions here...
-imagePickerAndroid = "2.6.4"
+imagePickerAndroid = "2.6.5"
 
 [libraries]
 # other libraries here...
