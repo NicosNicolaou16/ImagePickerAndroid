@@ -1,6 +1,6 @@
 # Image Picker Android
 
-[![](https://jitpack.io/v/NicosNicolaou16/ImagePickerAndroid.svg)](https://jitpack.io/#NicosNicolaou16/ImagePickerAndroid) [![Unit tests](https://img.shields.io/github/actions/workflow/status/NicosNicolaou16/ImagePickerAndroid/unit-tests.yml?branch=main&style=for-the-badge&label=Unit%20tests)](https://github.com/NicosNicolaou16/ImagePickerAndroid/actions/workflows/unit-tests.yml) [![Unit tests](https://github.com/NicosNicolaou16/ImagePickerAndroid/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/NicosNicolaou16/ImagePickerAndroid/actions/workflows/unit-tests.yml)
+[![](https://jitpack.io/v/NicosNicolaou16/ImagePickerAndroid.svg)](https://jitpack.io/#NicosNicolaou16/ImagePickerAndroid) [![Unit tests](https://github.com/NicosNicolaou16/ImagePickerAndroid/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/NicosNicolaou16/ImagePickerAndroid/actions/workflows/unit-tests.yml)
 
 [![Linktree](https://img.shields.io/badge/linktree-1de9b6?style=for-the-badge&logo=linktree&logoColor=white)](https://linktr.ee/nicos_nicolaou)
 [![Static Badge](https://img.shields.io/badge/Site-blue?style=for-the-badge&label=Web)](https://nicosnicolaou16.github.io/)
