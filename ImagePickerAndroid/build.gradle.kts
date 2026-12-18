@@ -48,6 +48,13 @@ android {
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true // so Robolectric reads the library's manifest (CAMERA, FileProvider)
+        unitTests.all {
+            it.testLogging {
+                events("failed")
+                exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+                showStandardStreams = false
+            }
+        }
     }
     publishing {
         singleVariant("release") {
