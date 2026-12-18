@@ -21,11 +21,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real pixels, so compress/decode really work
+@Config(sdk = [36])
 class ImageHelperMethodsTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
