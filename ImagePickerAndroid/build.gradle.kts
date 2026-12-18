@@ -46,6 +46,9 @@ android {
             freeCompilerArgs = listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
         }
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true // so Robolectric reads the library's manifest (CAMERA, FileProvider)
+    }
     publishing {
         singleVariant("release") {
             withSourcesJar()
@@ -83,6 +86,9 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.coroutine.test)
 }
 
 publishing {
