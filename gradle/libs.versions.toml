@@ -20,7 +20,7 @@ recyclerViewVersion = "1.4.0"
 uiTestManifestVersion = "1.13.1"
 composeMaterialVersion = "1.13.1"
 exifinterfaceVersion = "1.4.2"
-robolectricVersion = "4.16"
+robolectricVersion = "4.18.1"
 androidxTestCoreVersion = "1.7.0"
 
 [libraries]
