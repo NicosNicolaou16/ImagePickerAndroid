@@ -20,6 +20,8 @@ recyclerViewVersion = "1.4.0"
 uiTestManifestVersion = "1.13.1"
 composeMaterialVersion = "1.13.1"
 exifinterfaceVersion = "1.4.2"
+robolectricVersion = "4.16"
+androidxTestCoreVersion = "1.7.0"
 
 [libraries]
 # Architecture
@@ -61,6 +63,9 @@ androidx-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 androidx-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "uiTestManifestVersion" }
 androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCoreVersion" }
 androidx-junit = { module = "androidx.test.ext:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectricVersion" }
+androidx-test-core = { module = "androidx.test:core-ktx", version.ref = "androidxTestCoreVersion" }
+coroutine-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutineVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
