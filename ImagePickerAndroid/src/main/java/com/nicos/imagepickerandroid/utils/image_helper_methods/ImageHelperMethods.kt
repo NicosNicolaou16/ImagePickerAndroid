@@ -9,6 +9,7 @@ import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
 import android.util.Base64
+import androidx.annotation.VisibleForTesting
 import androidx.core.graphics.scale
 import com.nicos.imagepickerandroid.model.DecodedImages
 import com.nicos.imagepickerandroid.utils.extensions.getUriWithFileProvider
@@ -103,7 +104,8 @@ internal class ImageHelperMethods {
      * so the final resize only shrinks. It compares the short side of the image with the long
      * side of the target, so it stays correct whether or not the photo is later rotated by EXIF.
      * */
-    private fun calculateInSampleSize(width: Int, height: Int, model: ScaleBitmapModel): Int {
+    @VisibleForTesting
+    internal fun calculateInSampleSize(width: Int, height: Int, model: ScaleBitmapModel): Int {
         if (width <= 0 || height <= 0) return 1
         val shortSide = minOf(width, height)
         val target = maxOf(model.width, model.height)
