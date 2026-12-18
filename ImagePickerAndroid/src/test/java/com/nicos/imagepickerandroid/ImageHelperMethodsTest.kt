@@ -28,7 +28,7 @@ import java.io.ByteArrayOutputStream
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real pixels, so compress/decode really work
-@Config(sdk = [36])
+@Config(sdk = [37])
 class ImageHelperMethodsTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
